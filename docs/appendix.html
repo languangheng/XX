@@ -1,0 +1,294 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>附录：Python 代码库与复现指南 — 深度空间理论</title>
+<style>
+  body {
+    max-width: 860px; margin: 0 auto; padding: 20px 24px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px; line-height: 1.75; color: #222;
+    background: #fdfdfd;
+  }
+  h1 { font-size: 1.8em; border-bottom: 2px solid #1a5276; padding-bottom: 8px; margin-top: 0.5em; }
+  h2 { font-size: 1.4em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 1.15em; margin-top: 1.5em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #eaf2f8; }
+  code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; }
+  pre { background: #282c34; color: #abb2bf; padding: 16px 20px; border-radius: 6px; overflow-x: auto; font-size: 0.9em; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  blockquote { border-left: 4px solid #1a5276; margin: 1em 0; padding: 8px 20px; background: #f0f5fa; color: #333; }
+  a { color: #1a5276; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav { display: flex; justify-content: space-between; margin: 2em 0 1em; flex-wrap: wrap; gap: 8px; }
+  .nav a { padding: 6px 14px; background: #1a5276; color: #fff; border-radius: 4px; font-size: 0.92em; }
+  .nav a:hover { background: #2471a3; text-decoration: none; }
+  .toc { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px 24px; margin: 1em 0; }
+  .toc h3 { margin-top: 0; }
+  .toc ul { padding-left: 1.2em; }
+  .footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; font-size: 0.85em; color: #888; text-align: center; }
+  img { max-width: 100%; height: auto; }
+  @media (max-width: 600px) { body { padding: 12px 14px 40px; font-size: 15px; } }
+</style>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']],
+    processEscapes: true
+  },
+  options: { ignoreHtmlClass: 'no-mathjax' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="nav"><a href="index.html">← 主页</a><a href="13_boundaries.html">← 上一章</a></div>
+<p>本附录提供了深度空间理论所有计算和验证的完整 Python 代码库。所有数据、图表和论文中的统计数字均可通过运行本附录中的脚本完全复现。</p>
+<hr />
+<h2>A.1 环境配置与依赖</h2>
+<h3>系统要求</h3>
+<ul>
+<li>Python 3.8 或更高版本</li>
+<li>操作系统：Windows、macOS 或 Linux</li>
+<li>内存：至少 4 GB（推荐 8 GB 以上用于蒙特卡洛模拟）</li>
+</ul>
+<h3>安装依赖</h3>
+<p>打开终端（或命令提示符），执行以下命令安装所需的 Python 包：</p>
+<pre class="codehilite"><code class="language-bash">pip install numpy scipy matplotlib
+</code></pre>
+
+<p>如果需要运行蒙特卡洛模拟（论文 1 的签名网络模拟），还需要安装：</p>
+<pre class="codehilite"><code class="language-bash">pip install scipy
+</code></pre>
+
+<p>所有依赖均为 Python 科学计算的标准库，无需安装任何非主流或私有包。</p>
+<h3>验证安装</h3>
+<p>在终端中运行以下命令，确认所有包已正确安装：</p>
+<pre class="codehilite"><code class="language-bash">python -c &quot;import numpy; import scipy; import matplotlib; print('所有依赖已就绪')&quot;
+</code></pre>
+
+<p>如果看到"所有依赖已就绪"的输出，说明环境配置成功。</p>
+<hr />
+<h2>A.2 代码库结构</h2>
+<p>本附录提供的代码库包含以下核心模块：</p>
+<pre class="codehilite"><code>ese_theory/
+├── run_all_tests.py          # 一键运行所有验证的主脚本
+├── utils.py                  # 核心计算函数（斯莱特规则、d_eff、离子性等）
+├── data.py                   # 实验数据（电负性、键能、半径等）
+├── generate_figures_paper1.py # 论文1插图生成脚本
+├── generate_figures_paper2.py # 论文2插图生成脚本
+├── generate_figures_paper3.py # 论文3插图生成脚本
+├── requirements.txt          # Python 依赖列表
+└── README.md                 # 使用说明
+</code></pre>
+
+<h3>run_all_tests.py</h3>
+<p>这是最核心的脚本。它整合了论文1、论文2和论文3的所有数值验证，运行后会在终端输出完整的动态计算日志。日志中的每一个数值都由实际数据实时计算，无任何硬编码。</p>
+<h3>utils.py</h3>
+<p>包含以下核心函数：</p>
+<ul>
+<li><code>get_config(Z)</code>：返回原子序数为 Z 的元素的电子组态</li>
+<li><code>slater_zeff(Z)</code>：使用斯莱特规则计算有效深度 d_eff</li>
+<li><code>chi_from_d(d_eff)</code>：从有效深度计算电负性</li>
+<li><code>t0(r)</code>：计算基准隧穿强度</li>
+<li><code>f_ion_ese(Z_A, Z_B)</code>：计算深度空间离子性</li>
+<li><code>f_ion_pauling(chi_A, chi_B)</code>：计算鲍林离子性</li>
+</ul>
+<h3>data.py</h3>
+<p>包含所有实验数据：</p>
+<ul>
+<li><code>electronegativity</code>：鲍林电负性字典（Z → χ）</li>
+<li><code>homonuclear_bond_energy</code>：同核单键键能字典（元素符号 → kJ/mol）</li>
+<li><code>covalent_radius</code>：共价半径字典（元素符号 → pm）</li>
+<li><code>lone_pairs_total</code>：孤对电子对数字典</li>
+<li><code>w_dict</code>：孤对电子削弱因子字典（第二周期）</li>
+<li><code>hetero_bonds</code>：62个异核键列表（用于离子性验证）</li>
+</ul>
+<hr />
+<h2>A.3 一键运行验证</h2>
+<h3>运行全部测试</h3>
+<p>在终端中进入代码库目录，执行：</p>
+<pre class="codehilite"><code class="language-bash">python run_all_tests.py
+</code></pre>
+
+<p>脚本将依次运行以下验证：</p>
+<ul>
+<li><strong>论文1</strong>：物理常数理论值 vs 实验值（8个常数，偏差百分比）</li>
+<li><strong>论文2</strong>：电负性验证（37个元素，R² 和 MAE）</li>
+<li><strong>论文2</strong>：同核键能验证（33个元素，R² 和 MAE，偏差 Top 5）</li>
+<li><strong>论文2</strong>：离子性标度验证（62个键，Pearson r 和 Spearman ρ，分区统计）</li>
+<li><strong>论文3</strong>：多重键比值验证（C、Si、Ge、N、P 的双键和三键比值偏差）</li>
+<li><strong>论文3</strong>：泡林键能公式验证（15个异核键，R² 和 MAE，残差 Top 3）</li>
+<li><strong>论文3</strong>：排他性预言汇总（IVA 和 VA 族多重键，Po 和 At 键能）</li>
+</ul>
+<p>运行结束后，终端会显示"最终数值汇总"，将上述所有统计量集中列出。这些数值应与三篇论文正文中的引用完全一致。</p>
+<h3>预期输出</h3>
+<p>运行脚本后，终端输出的关键数值应与以下一致（允许因浮点运算精度导致的微小差异）：</p>
+<table>
+<thead>
+<tr>
+<th>验证项</th>
+<th>预期输出</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>论文1 最大偏差</td>
+<td>4.9%</td>
+</tr>
+<tr>
+<td>论文2 电负性 n</td>
+<td>37</td>
+</tr>
+<tr>
+<td>论文2 电负性 R²</td>
+<td>0.9091</td>
+</tr>
+<tr>
+<td>论文2 电负性 MAE</td>
+<td>0.1781</td>
+</tr>
+<tr>
+<td>论文2 键能 n</td>
+<td>33</td>
+</tr>
+<tr>
+<td>论文2 键能 R²</td>
+<td>0.8452</td>
+</tr>
+<tr>
+<td>论文2 键能 MAE</td>
+<td>29.8 kJ/mol</td>
+</tr>
+<tr>
+<td>论文2 离子性 n</td>
+<td>62</td>
+</tr>
+<tr>
+<td>论文2 离子性 r</td>
+<td>0.9210</td>
+</tr>
+<tr>
+<td>论文2 离子性 ρ</td>
+<td>0.9254</td>
+</tr>
+<tr>
+<td>论文3 泡林公式 n</td>
+<td>15</td>
+</tr>
+<tr>
+<td>论文3 泡林公式 R²</td>
+<td>0.8686</td>
+</tr>
+<tr>
+<td>论文3 泡林公式 MAE</td>
+<td>23.8 kJ/mol</td>
+</tr>
+</tbody>
+</table>
+<p>如果终端输出的数值与上表有显著差异，请检查 Python 版本和 numpy/scipy 的版本是否匹配。</p>
+<h3>运行多次以确保稳定性</h3>
+<p>建议连续运行脚本至少三次，确认所有数值稳定不变：</p>
+<pre class="codehilite"><code class="language-bash">python run_all_tests.py
+python run_all_tests.py
+python run_all_tests.py
+</code></pre>
+
+<p>由于脚本中没有随机性（所有计算都是确定性的），三次运行的输出应该完全一致。</p>
+<hr />
+<h2>A.4 插图生成</h2>
+<h3>论文1插图</h3>
+<pre class="codehilite"><code class="language-bash">python generate_figures_paper1.py
+</code></pre>
+
+<p>生成两张图：</p>
+<ul>
+<li><code>figures_paper1/fig2_constant_deviation.png</code>：物理常数偏差图</li>
+<li><code>figures_paper1/fig3_lepton_mass_spectrum.png</code>：三代轻子质量谱</li>
+</ul>
+<h3>论文2插图</h3>
+<pre class="codehilite"><code class="language-bash">python generate_figures_paper2.py
+</code></pre>
+
+<p>生成三张图：</p>
+<ul>
+<li><code>figures/fig1_electronegativity.png</code>：电负性验证散点图</li>
+<li><code>figures/fig2_bond_energy.png</code>：同核键能验证散点图</li>
+<li><code>figures/fig3_ionicity.png</code>：离子性标度散点图</li>
+</ul>
+<h3>论文3插图</h3>
+<pre class="codehilite"><code class="language-bash">python generate_figures_paper3.py
+</code></pre>
+
+<p>生成两张图：</p>
+<ul>
+<li><code>figures_paper3/fig4_multiple_bond_ratios.png</code>：多重键比值对比图</li>
+<li><code>figures_paper3/fig5_pauling_bond_energy.png</code>：泡林键能公式验证散点图</li>
+</ul>
+<p>所有插图同时生成 PDF（矢量）和 PNG（位图）两种格式。PDF 适合论文排版，PNG 适合预览和嵌入网页。</p>
+<hr />
+<h2>A.5 自定义计算</h2>
+<h3>计算任意元素的 d_eff</h3>
+<pre class="codehilite"><code class="language-python">from utils import slater_zeff
+
+# 计算碳 (Z=6) 的有效深度
+d_eff_C = slater_zeff(6)
+print(f&quot;碳的有效深度: {d_eff_C:.4f}&quot;)  # 应输出 0.6154
+
+# 计算铁 (Z=26) 的有效深度
+d_eff_Fe = slater_zeff(26)
+print(f&quot;铁的有效深度: {d_eff_Fe:.4f}&quot;)  # 注意：过渡金属的 d_eff 可能不准确
+</code></pre>
+
+<h3>计算任意异核键的离子性</h3>
+<pre class="codehilite"><code class="language-python">from utils import f_ion_ese
+
+# 计算 Na-Cl 键的深度空间离子性
+f_NaCl = f_ion_ese(11, 17)
+print(f&quot;Na-Cl 的深度空间离子性: {f_NaCl:.4f}&quot;)  # 应输出 0.7296
+</code></pre>
+
+<h3>计算任意元素的电负性</h3>
+<pre class="codehilite"><code class="language-python">from utils import slater_zeff, chi_from_d
+
+# 计算氧 (Z=8) 的深度空间电负性
+d_O = slater_zeff(8)
+chi_O = chi_from_d(d_O)
+print(f&quot;氧的电负性: {chi_O:.2f}&quot;)  # 应输出 3.45
+</code></pre>
+
+<hr />
+<h2>A.6 常见问题</h2>
+<p><strong>Q：运行 <code>run_all_tests.py</code> 时出现 <code>ImportError</code>？</strong></p>
+<p>A：请确认已安装所有依赖。执行 <code>pip install -r requirements.txt</code> 重新安装。</p>
+<p><strong>Q：输出的数值与论文中的数值不完全一致？</strong></p>
+<p>A：如果差异在小数点后第四位以上，可能是 numpy 版本导致的浮点运算精度差异。核心数值（R²、MAE、r 值等）在小数点后三位应完全一致。如果差异更大，请检查 Python 版本（应为 3.8+）和 numpy 版本（应为 1.20+）。</p>
+<p><strong>Q：能否在 Google Colab 或 Jupyter Notebook 中运行？</strong></p>
+<p>A：可以。将所有 <code>.py</code> 文件的内容复制到 Notebook 的单元格中，依次运行即可。注意在 Notebook 中需要显式调用 <code>%matplotlib inline</code> 来显示图像。</p>
+<p><strong>Q：生成插图时出现中文字体警告？</strong></p>
+<p>A：插图使用英文标注，不依赖中文字体。如果出现字体警告，可以忽略，不影响插图生成。如需使用中文字体，可在 matplotlib 中配置相应的中文字体路径。</p>
+<hr />
+<h2>A.7 引用</h2>
+<p>如果你在本代码库的基础上进行了研究，请引用：</p>
+<pre class="codehilite"><code>蓝光恒, 深度空间理论：从空集自指涉到标准模型与化学键的统一框架,
+Zenodo preprint (2026). DOI: 10.5281/zenodo.21137141
+</code></pre>
+
+<hr />
+<h2>A.8 代码许可</h2>
+<p>本代码库采用 MIT 许可证。你可以自由使用、修改和分发本代码，但需保留原始版权声明。详细条款见 LICENSE 文件。</p>
+<hr />
+<blockquote>
+<p>附录完。</p>
+<p>至此，深度空间理论的教科书、代码库和插图生成脚本已全部就绪。从空集的自指涉到物理常数的推导，从斯莱特规则的解析证明到多重键比值的排他性预言，理论的完整框架已经呈现在读者面前。剩下的工作——实验检验、理论完善和 DQFT 的构建——属于未来。</p>
+</blockquote>
+<div class="footer">
+  <p>深度空间理论（ESE Theory）&copy; 蓝光恒 &mdash; DOI: 10.5281/zenodo.21195359</p>
+  <p>版权保护：<a href="https://ipr.tsa.cn/">IPR.TSA.CN</a></p>
+</div>
+</body>
+</html>

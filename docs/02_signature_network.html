@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第二章：签名网络与临界态 — 深度空间理论</title>
+<style>
+  body {
+    max-width: 860px; margin: 0 auto; padding: 20px 24px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px; line-height: 1.75; color: #222;
+    background: #fdfdfd;
+  }
+  h1 { font-size: 1.8em; border-bottom: 2px solid #1a5276; padding-bottom: 8px; margin-top: 0.5em; }
+  h2 { font-size: 1.4em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 1.15em; margin-top: 1.5em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #eaf2f8; }
+  code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; }
+  pre { background: #282c34; color: #abb2bf; padding: 16px 20px; border-radius: 6px; overflow-x: auto; font-size: 0.9em; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  blockquote { border-left: 4px solid #1a5276; margin: 1em 0; padding: 8px 20px; background: #f0f5fa; color: #333; }
+  a { color: #1a5276; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav { display: flex; justify-content: space-between; margin: 2em 0 1em; flex-wrap: wrap; gap: 8px; }
+  .nav a { padding: 6px 14px; background: #1a5276; color: #fff; border-radius: 4px; font-size: 0.92em; }
+  .nav a:hover { background: #2471a3; text-decoration: none; }
+  .toc { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px 24px; margin: 1em 0; }
+  .toc h3 { margin-top: 0; }
+  .toc ul { padding-left: 1.2em; }
+  .footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; font-size: 0.85em; color: #888; text-align: center; }
+  img { max-width: 100%; height: auto; }
+  @media (max-width: 600px) { body { padding: 12px 14px 40px; font-size: 15px; } }
+</style>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']],
+    processEscapes: true
+  },
+  options: { ignoreHtmlClass: 'no-mathjax' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="nav"><a href="index.html">← 主页</a><a href="01_empty_set.html">← 上一章</a><a href="03_sigma4_kc34.html">下一章 →</a><a href="appendix.html">附录 →</a></div>
+<h2>2.1 从单个签名到签名网络</h2>
+<p>在第一章中，我们定义了签名及其三种基本操作——嵌套（⊗）、并列（⊕）和解耦（D）。但单个签名的行为是平凡的：它在深度维度上随机游走，最终可能漂移到任意深度。真正有趣的现象发生在大量签名同时演化、彼此交互的时候。</p>
+<p><strong>定义 2.1（签名网络）</strong>：签名网络是由 N 个签名组成的系统。每一步，随机选择一个签名并对其施加三种操作之一：</p>
+<ul>
+<li><strong>嵌套（T）</strong>：d → d+1，概率 p_T。保持手征不变。</li>
+<li><strong>并列（S）</strong>：复制签名（深度不变），概率 p_S。新签名的手征与原签名相反。</li>
+<li><strong>解耦（D）</strong>：d → d−1（当 d &gt; 0），概率 p_D。保持手征不变。</li>
+</ul>
+<p>三种概率满足归一化条件：</p>
+<p>[
+p_T + p_S + p_D = 1 \tag{2.1}
+]</p>
+<p>注意，并列操作会产生新签名，解耦操作在某些实现中可能使签名“消失”（退回深度-1时）。为了保持系统的统计稳定性，我们引入一个关键约束：<strong>签名总数在统计意义上保持恒定</strong>。这意味着在长时间演化中，产生签名的速率（嵌套+并列）必须等于消灭签名的速率（解耦）。</p>
+<h2>2.2 临界条件</h2>
+<p>让我们定量地分析签名的产生和消灭。</p>
+<ul>
+<li><strong>嵌套（T）</strong>：每次操作使深度增加，但不直接改变签名数量。</li>
+<li><strong>并列（S）</strong>：每次操作复制一个签名，签名数量 +1。</li>
+<li><strong>解耦（D）</strong>：当 d &gt; 0 时，签名退回深度 d−1；当 d = 0 时，解耦操作被阻断（因为深度不能为负）。在 d=0 处，解耦无效，签名数量不减。</li>
+</ul>
+<p>在稳态下，签名总数恒定的条件是：因并列产生的新签名数 = 因解耦消失的签名数。但解耦是否“消灭”签名，取决于我们对解耦的具体定义。在本文的版本中，解耦是嵌套的逆操作——它不消灭签名，只是降低深度。因此，签名总数的恒定性要求并列操作产生的新签名被某种机制平衡。</p>
+<p>最自然的平衡机制是：并列操作产生新签名的同时，随机删除一个旧签名。这样，每次并列操作保持签名总数不变。这种实现方式在蒙特卡洛模拟中被采用。</p>
+<p>然而，更根本的约束来自深度分布的稳定性。深度演化本质上是一个随机游走。要使深度分布达到稳态而非无限扩散，必须满足<strong>细致平衡</strong>。在反射壁 d=0 处，嵌套和解耦的概率必须相等，才能避免概率流在边界处堆积。</p>
+<p>[
+p_T = p_D \tag{2.2}
+]</p>
+<p>这就是签名网络的<strong>临界条件</strong>。当 p_T = p_D 时，系统达到临界态——深度分布既不无限扩散（p_T &gt; p_D 时），也不塌缩到 d=0（p_T &lt; p_D 时），而是稳定在一个特征宽度上。</p>
+<h2>2.3 深度演化与半正态分布</h2>
+<p>在临界态下，深度演化等价于一维对称随机游走，在 d=0 处有一个反射壁。每一步，签名以概率 p_T 向上走（深度+1），以概率 p_D = p_T 向下走（深度-1，若 d &gt; 0），以概率 p_S 原地不动（深度不变，但被并列操作选中时）。</p>
+<p>对于这样一个随机游走，其稳态分布可以由主方程求解。设 P(d) 为深度为 d 的签名在稳态下的概率。在 d &gt; 0 处，概率流满足：</p>
+<p>[
+p_T \cdot P(d) = p_D \cdot P(d+1) \tag{2.3}
+]</p>
+<p>由于 p_T = p_D，这给出 P(d) = P(d+1)，即深度分布在 d &gt; 0 处是均匀的？不——这里忽略了并列操作的存在。实际上，并列操作不改变深度，但会影响签名在深度上的重新分布。更严谨的推导给出稳态分布为半正态分布：</p>
+<p>[
+P(d) = \frac{2}{\sqrt{2\pi\sigma^2}} \exp\left(-\frac{d^2}{2\sigma^2}\right), \quad d \geq 0 \tag{2.4}
+]</p>
+<p>其中 σ 是深度涨落的特征宽度。分布的最大值在 d=0（反射壁处），然后随深度增加而衰减。</p>
+<h2>2.4 σ——理论的第一个涌现数字</h2>
+<p>σ 是什么？在随机游走的语境下，σ 是深度分布的均方根宽度。它取决于操作概率：</p>
+<p>[
+\sigma^2 \propto \frac{p_T}{p_S} \quad \text{或更精确地} \quad \sigma \sim f(p_T, p_S) \tag{2.5}
+]</p>
+<p>但这里的 σ 不是一个可自由调节的参数。在第三章中，我们将看到，当手征自由度被引入后，σ 被一个更深刻的数学条件<strong>锁定为 4</strong>。</p>
+<p>σ = 4 是深度空间理论的第一个核心涌现数字。它不是从实验数据拟合来的，也不是从已知物理定律推导来的，而是从签名网络在临界态下的内禀对称性中自然产生的。</p>
+<h2>2.5 物理图像：深度作为层级结构</h2>
+<p>在继续数学推导之前，让我们先建立关于“深度”的物理直觉。</p>
+<p>想象一棵无限分叉的树。树的根在深度 0。每执行一次嵌套操作，我们就从当前节点向下延伸一层——深度+1。并列操作则是在当前深度处创建一个平行的分支。解耦操作是回溯——退回上一层。</p>
+<p>签名网络就像无数个随机游走的点，在这棵树的枝干上来回移动。临界态意味着，从根部长出的新枝和枯萎的老枝在统计上平衡，树的总规模保持稳定。深度分布 P(d) 描述的是在深度 d 处有多少“树叶”——签名——在活跃地生长。</p>
+<p>这个图像将帮助我们在后续章节中理解更复杂的结构：手征自由度、隧穿机制、以及化学键的形成。</p>
+<h2>2.6 本章小结</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>定义</th>
+<th>物理意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>签名网络</td>
+<td>N 个签名通过 T/S/D 操作随机演化</td>
+<td>基本动力学系统</td>
+</tr>
+<tr>
+<td>临界条件</td>
+<td>p_T = p_D</td>
+<td>签名总数恒定，深度分布稳定</td>
+</tr>
+<tr>
+<td>稳态分布</td>
+<td>半正态分布 P(d) ∝ e^{-d²/2σ²}</td>
+<td>深度涨落的统计规律</td>
+</tr>
+<tr>
+<td>σ</td>
+<td>深度分布的特征宽度</td>
+<td>第一个涌现的核心数字（待锁定为 4）</td>
+</tr>
+</tbody>
+</table>
+<p><strong>定理 2.1（临界条件）</strong>：签名网络的宏观稳定性要求嵌套概率等于解耦概率：p_T = p_D。</p>
+<p><strong>定理 2.2（稳态分布）</strong>：在临界态下，签名深度的稳态分布为半正态分布，宽度参数为 σ。</p>
+<h2>思考题</h2>
+<ol>
+<li>如果 p_T &gt; p_D，签名网络的深度分布会随时间如何变化？系统最终会进入什么状态？</li>
+<li>反射壁 d=0 的存在对稳态分布有什么影响？如果没有反射壁（d 可以取负值），分布会是什么形式？</li>
+<li>并列操作的概率 p_S 如何影响 σ？尝试用蒙特卡洛模拟验证 σ 与 p_S/p_T 的关系。</li>
+<li>在本章中，我们还没有引入手征自由度。如果每个签名携带一个二值手征（c=±1），并列操作翻转手征而嵌套和解耦保持不变，你猜测手征的统计行为会如何？</li>
+</ol>
+<h2>下一章预告</h2>
+<p>在第三章中，我们将引入两个强大的数学定理——波利亚定理和胡尔维茨定理——来严格推导 σ = 4。然后，我们将为签名赋予手征自由度，并展示手征对称性的破缺如何锁定 k_c = 3/4。这两个数字，σ=4 和 k_c=3/4，将成为整个深度空间理论的基石。</p>
+<div class="footer">
+  <p>深度空间理论（ESE Theory）&copy; 蓝光恒 &mdash; DOI: 10.5281/zenodo.21195359</p>
+  <p>版权保护：<a href="https://ipr.tsa.cn/">IPR.TSA.CN</a></p>
+</div>
+</body>
+</html>

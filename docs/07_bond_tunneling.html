@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>第七章：化学键的隧穿机制 — 深度空间理论</title>
+<style>
+  body {
+    max-width: 860px; margin: 0 auto; padding: 20px 24px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px; line-height: 1.75; color: #222;
+    background: #fdfdfd;
+  }
+  h1 { font-size: 1.8em; border-bottom: 2px solid #1a5276; padding-bottom: 8px; margin-top: 0.5em; }
+  h2 { font-size: 1.4em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 1.15em; margin-top: 1.5em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #eaf2f8; }
+  code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; }
+  pre { background: #282c34; color: #abb2bf; padding: 16px 20px; border-radius: 6px; overflow-x: auto; font-size: 0.9em; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  blockquote { border-left: 4px solid #1a5276; margin: 1em 0; padding: 8px 20px; background: #f0f5fa; color: #333; }
+  a { color: #1a5276; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav { display: flex; justify-content: space-between; margin: 2em 0 1em; flex-wrap: wrap; gap: 8px; }
+  .nav a { padding: 6px 14px; background: #1a5276; color: #fff; border-radius: 4px; font-size: 0.92em; }
+  .nav a:hover { background: #2471a3; text-decoration: none; }
+  .toc { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px 24px; margin: 1em 0; }
+  .toc h3 { margin-top: 0; }
+  .toc ul { padding-left: 1.2em; }
+  .footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; font-size: 0.85em; color: #888; text-align: center; }
+  img { max-width: 100%; height: auto; }
+  @media (max-width: 600px) { body { padding: 12px 14px 40px; font-size: 15px; } }
+</style>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']],
+    processEscapes: true
+  },
+  options: { ignoreHtmlClass: 'no-mathjax' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+<div class="nav"><a href="index.html">← 主页</a><a href="06_electronegativity.html">← 上一章</a><a href="08_ionicity.html">下一章 →</a><a href="appendix.html">附录 →</a></div>
+<p>在第六章中，我们展示了电负性如何从深度空间中的有效深度自然导出。现在，我们进入化学最核心的问题——<strong>化学键的本质</strong>。在深度空间理论中，化学键被解释为两个原子在深度维度上的量子隧穿。这一简洁的图像将同核键、异核键、多重键以及泡林键能公式统一在一个框架内。</p>
+<h2>7.1 同核键：Δd=0 时的基准隧穿强度</h2>
+<p>当两个相同的原子形成化学键时，它们的有效深度相同，深度差 Δd = |d_A − d_B| = 0。在这种情况下，隧穿概率的衰减因子 e^{-2k_c·Δd} = 1，键能达到最大值。这个最大值被称为该原子的<strong>基准隧穿强度 t₀</strong>。</p>
+<p>t₀ 的物理意义是：在没有深度差阻碍的情况下，两个原子之间通过深度隧穿能够达到的最大键合强度。t₀ 主要由原子的<strong>共价半径 r</strong> 决定——半径越小，两个原子在物理空间和深度空间中都靠得越近，隧穿越强。</p>
+<p>通过对无孤对电子的 IVA 族元素（C、Si、Ge、Sn、Pb）和 H 的键能数据进行拟合，得到 t₀ 与共价半径 r 的指数关系：</p>
+<p>[
+\boxed{t_0(r) = 738.57 \cdot e^{-0.01359\,r} \quad \text{kJ·mol}^{-1}} \tag{7.1}
+]</p>
+<p>其中 r 的单位为皮米（pm）。该拟合的决定系数 <strong>R² = 0.87</strong>，表明指数衰减模型捕捉了隧穿强度对原子间距离依赖的主要趋势。</p>
+<p><strong>表 7.1：IVA 族和 H 的基准隧穿强度</strong></p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>r (pm)</th>
+<th>t₀ 实验值 (kJ/mol)</th>
+<th>t₀ 模型预测值 (kJ/mol)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>H</td>
+<td>31</td>
+<td>436</td>
+<td>485</td>
+</tr>
+<tr>
+<td>C</td>
+<td>69</td>
+<td>348</td>
+<td>289</td>
+</tr>
+<tr>
+<td>Si</td>
+<td>111</td>
+<td>226</td>
+<td>163</td>
+</tr>
+<tr>
+<td>Ge</td>
+<td>122</td>
+<td>188</td>
+<td>141</td>
+</tr>
+<tr>
+<td>Sn</td>
+<td>141</td>
+<td>151</td>
+<td>109</td>
+</tr>
+<tr>
+<td>Pb</td>
+<td>146</td>
+<td>86</td>
+<td>102</td>
+</tr>
+</tbody>
+</table>
+<p>模型预测值与实验值的差异主要源于两个因素：(1) 指数模型假设 t₀ 仅依赖于 r，忽略了元素电子结构的细节；(2) 斯莱特规则本身的精度限制了 d_eff 的准确性。但整体趋势——随 r 增大，t₀ 指数衰减——是正确的。</p>
+<h2>7.2 孤对电子的反键深度态削弱效应</h2>
+<p>并非所有同核键都严格遵循 t₀(r) 模型。第二周期的 N、O、F 形成的同核单键（N–N、O–O、F–F）的键能显著低于 t₀(r) 的预测。例如，N–N 的 t₀ 预测值约为 282 kJ/mol，但实际键能仅为 167 kJ/mol——被削弱了 115 kJ/mol。</p>
+<p>这种异常削弱源于<strong>孤对电子</strong>。在 N₂、O₂、F₂ 等分子中，每个原子携带一个或多个孤对电子。在深度空间中，这些孤对电子占据<strong>反键深度态</strong>——它们与反键轨道在深度方向上发生量子隧穿耦合，导致电子云部分“漏”入反键区域，直接削弱了 σ 键。</p>
+<p>每对孤对电子的削弱量 w 可以从实验数据反推。对于第二周期：</p>
+<p>[
+w(\text{N}) = 57.2 \text{ kJ/mol/对}, \quad w(\text{O}) = 39.8 \text{ kJ/mol/对}, \quad w(\text{F}) = 30.9 \text{ kJ/mol/对}
+]</p>
+<p>削弱量随原子序数递减（N &gt; O &gt; F），初看起来似乎与直觉矛盾——F 的孤对电子最多（3 对），但总削弱反而小于 N（1 对孤对电子，但总削弱更大）。深度空间的解释是：削弱效率不仅取决于孤对电子的数量，还取决于基准隧穿强度 t₀。t₀ 越大，成键-反键分裂越大，孤对电子与反键态的耦合越“失谐”，<strong>单位孤对电子的削弱效率越低</strong>。N 的 t₀ 较小（~280），F 的 t₀ 较大（~340），因此 N 的单位削弱更大。</p>
+<p>从第三周期开始，原子半径显著增大，孤对电子与反键态之间的隧穿势垒变宽，量子隧穿概率急剧衰减，削弱效应几乎完全消失（w ≈ 0）。P–P、S–S、Cl–Cl 的键能基本遵循 t₀(r) 模型。</p>
+<h2>7.3 异核键：Δd &gt; 0 时的指数衰减</h2>
+<p>当两个不同的原子成键时，它们的有效深度不同（Δd &gt; 0）。深度差产生的“深度势垒”阻碍了隧穿，键能被指数压低：</p>
+<p>[
+E_{AB} \propto e^{-2k_c \cdot |d_A - d_B|} \tag{7.2}
+]</p>
+<p>其中 k_c = 3/4。这个公式是深度空间化学键理论的核心。它预测：<strong>两个原子的电负性差越大（对应 Δd 越大），它们之间的键越弱</strong>——这与化学直觉一致。</p>
+<p>然而，实验测量到的异核键能通常<strong>高于</strong>纯隧穿模型的预测。这是因为除了直接隧穿贡献外，两个原子的深度层在成键过程中会发生<strong>动态重整化</strong>——它们的有效深度互相靠拢，释放额外的能量。这一机制将在 7.5 节中详细讨论。</p>
+<h2>7.4 主族元素同核键的系统验证</h2>
+<p>将 t₀(r) 模型与孤对电子修正结合，我们可以预测所有主族元素同核单键的键能。对于无孤对电子的元素（IVA 族、IA 族等），E_pred = t₀(r)；对于第二周期 VA–VIIA 族，E_pred = t₀(r) − n_LP × w；对于第三周期及以后，w = 0。</p>
+<p>对 33 个有实验数据的主族元素进行验证，得到：</p>
+<p>[
+\boxed{R^2 = 0.8452, \quad \text{MAE} = 29.8 \text{ kJ/mol}} \tag{7.3}
+]</p>
+<p><strong>表 7.2：偏差最大的五个元素</strong></p>
+<table>
+<thead>
+<tr>
+<th>元素</th>
+<th>E_pred (kJ/mol)</th>
+<th>E_exp (kJ/mol)</th>
+<th>偏差 (kJ/mol)</th>
+<th>原因</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>Mg</td>
+<td>109</td>
+<td>8</td>
+<td>101</td>
+<td>范德华二聚体，非共价键</td>
+</tr>
+<tr>
+<td>Si</td>
+<td>163</td>
+<td>226</td>
+<td>63</td>
+<td>斯莱特规则对 p 区低估</td>
+</tr>
+<tr>
+<td>C</td>
+<td>289</td>
+<td>348</td>
+<td>59</td>
+<td>碳的 sp³ 杂化增强</td>
+</tr>
+<tr>
+<td>B</td>
+<td>236</td>
+<td>293</td>
+<td>57</td>
+<td>缺电子键，多中心键</td>
+</tr>
+<tr>
+<td>Ca</td>
+<td>68</td>
+<td>15</td>
+<td>53</td>
+<td>范德华二聚体，非共价键</td>
+</tr>
+</tbody>
+</table>
+<p>Mg₂ 和 Ca₂ 的键能极低（8 和 15 kJ/mol），属于范德华力的范畴，而非深度隧穿主导的共价键。若排除这两个范德华体系，剩余 31 个共价键的 <strong>MAE 降至 26.7 kJ/mol</strong>。</p>
+<p>第三、四周期的 p 区元素（如 Si、P、S 等）被系统性低估，根源在于斯莱特规则对 d 电子屏蔽的处理精度——这些元素的内层包含了 2p 或 3d 电子，而斯莱特规则对这些电子的屏蔽常数的近似不够精确。</p>
+<h2>7.5 深度重整化与泡林键能公式</h2>
+<p>当两个深度不同的原子成键时，隧穿不仅是电子在深度势阱之间的跃迁，还伴随着<strong>深度层的动态重整化</strong>——两个原子的有效深度互相靠拢。这个重整化过程释放出额外的能量，正比于深度差的平方 (Δd)²。</p>
+<p>利用第六章中建立的电负性关系 χ ∝ 1/d_eff，可以将深度重整化释放的能量表示为电负性差的形式：</p>
+<p>[
+E_{AB} = \frac{E_{AA} + E_{BB}}{2} + K(\chi_A - \chi_B)^2 \tag{7.4}
+]</p>
+<p>这就是<strong>泡林键能公式</strong>的深度空间推导。其中：
+- (E_AA + E_BB)/2 对应深度重整化后的基准隧穿贡献
+- K(χ_A − χ_B)² 对应深度重整化释放的额外能量
+- <strong>K = 84.1 kJ/mol</strong> 为泡林常数，目前由经验校准确定</p>
+<p>泡林键能公式的成功（在 15 个异核键中整体 R² = 0.8686）验证了深度重整化机制的物理合理性。然而，K 的第一原理推导尚未完成——初步尝试表明重整化效率不是普适常数，可能涉及两个深度势阱的“共振匹配”效应。</p>
+<h2>7.6 本章小结</h2>
+<table>
+<thead>
+<tr>
+<th>概念</th>
+<th>公式/数值</th>
+<th>物理意义</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>基准隧穿强度 t₀(r)</td>
+<td>738.57 · e^{-0.01359r}</td>
+<td>无深度差时的最大键合强度</td>
+</tr>
+<tr>
+<td>孤对电子削弱 w</td>
+<td>N:57.2, O:39.8, F:30.9 kJ/mol/对</td>
+<td>反键深度态量子隧穿削弱</td>
+</tr>
+<tr>
+<td>同核键能验证</td>
+<td>n=33, R²=0.8452, MAE=29.8 kJ/mol</td>
+<td>模型与实验的系统对比</td>
+</tr>
+<tr>
+<td>异核键指数衰减</td>
+<td>E ∝ e^{-2k_c·Δd}</td>
+<td>深度差导致键能衰减</td>
+</tr>
+<tr>
+<td>泡林键能公式</td>
+<td>E_AB = (E_AA+E_BB)/2 + K(χ_A−χ_B)²</td>
+<td>深度重整化的宏观表达</td>
+</tr>
+<tr>
+<td>泡林常数 K</td>
+<td>84.1 kJ/mol</td>
+<td>经验校准，第一原理推导待完成</td>
+</tr>
+</tbody>
+</table>
+<p><strong>定理 7.1（化学键的深度空间隧穿机制）</strong>：化学键的本质是两个原子在深度维度上的量子隧穿。同核键（Δd=0）的键能由基准隧穿强度 t₀ 决定，t₀ 随共价半径指数衰减。异核键（Δd&gt;0）的键能进一步被深度差指数压低，同时深度重整化释放额外能量，导出泡林键能公式的形式。</p>
+<h2>思考题</h2>
+<ol>
+<li>t₀(r) 模型中的指数衰减常数（0.01359）是否与 k_c = 0.75 有某种关系？尝试用深度空间参数解释这个常数的量级。</li>
+<li>孤对电子削弱效应在第三周期“消失”，但 P–P 键能（201 kJ/mol）仍然略低于 t₀(r) 预测（173 kJ/mol），这暗示可能存在残余的削弱效应。如何定量检验？</li>
+<li>泡林常数 K = 84.1 kJ/mol 与鲍林原始值 96.5 kJ/mol 不同。为什么深度空间框架需要重新校准 K？这是否意味着深度重整化机制与传统泡林离子性共振不完全等价？</li>
+<li>如果两个原子的深度差 Δd 非常大（如 Cs–F），隧穿概率几乎为零，键的本质是什么？深度空间如何描述纯离子键？</li>
+</ol>
+<h2>下一章预告</h2>
+<p>在第八章中，我们将从深度空间隧穿概率出发，定义一个纯理论的<strong>离子性标度</strong>：f_ion = 1 − e^{-2k_c·Δd}。该标度零自由参数，与鲍林经验离子性高度一致（r=0.9210），为共价-离子键连续谱提供了清晰的物理图像。```markdown</p>
+<div class="footer">
+  <p>深度空间理论（ESE Theory）&copy; 蓝光恒 &mdash; DOI: 10.5281/zenodo.21195359</p>
+  <p>版权保护：<a href="https://ipr.tsa.cn/">IPR.TSA.CN</a></p>
+</div>
+</body>
+</html>

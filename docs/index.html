@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>深度空间理论（ESE Theory） — 深度空间理论</title>
+<style>
+  body {
+    max-width: 860px; margin: 0 auto; padding: 20px 24px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Noto Sans SC", "Microsoft YaHei", sans-serif;
+    font-size: 16px; line-height: 1.75; color: #222;
+    background: #fdfdfd;
+  }
+  h1 { font-size: 1.8em; border-bottom: 2px solid #1a5276; padding-bottom: 8px; margin-top: 0.5em; }
+  h2 { font-size: 1.4em; margin-top: 1.8em; border-bottom: 1px solid #ddd; padding-bottom: 4px; }
+  h3 { font-size: 1.15em; margin-top: 1.5em; }
+  table { border-collapse: collapse; width: 100%; margin: 1em 0; }
+  th, td { border: 1px solid #ccc; padding: 8px 12px; text-align: left; }
+  th { background: #eaf2f8; }
+  code { background: #f0f0f0; padding: 2px 6px; border-radius: 3px; font-size: 0.92em; }
+  pre { background: #282c34; color: #abb2bf; padding: 16px 20px; border-radius: 6px; overflow-x: auto; font-size: 0.9em; line-height: 1.5; }
+  pre code { background: none; padding: 0; color: inherit; }
+  blockquote { border-left: 4px solid #1a5276; margin: 1em 0; padding: 8px 20px; background: #f0f5fa; color: #333; }
+  a { color: #1a5276; text-decoration: none; }
+  a:hover { text-decoration: underline; }
+  .nav { display: flex; justify-content: space-between; margin: 2em 0 1em; flex-wrap: wrap; gap: 8px; }
+  .nav a { padding: 6px 14px; background: #1a5276; color: #fff; border-radius: 4px; font-size: 0.92em; }
+  .nav a:hover { background: #2471a3; text-decoration: none; }
+  .toc { background: #f8f9fa; border: 1px solid #e0e0e0; border-radius: 8px; padding: 16px 24px; margin: 1em 0; }
+  .toc h3 { margin-top: 0; }
+  .toc ul { padding-left: 1.2em; }
+  .footer { margin-top: 3em; padding-top: 1em; border-top: 1px solid #ddd; font-size: 0.85em; color: #888; text-align: center; }
+  img { max-width: 100%; height: auto; }
+  @media (max-width: 600px) { body { padding: 12px 14px 40px; font-size: 15px; } }
+</style>
+<script>
+MathJax = {
+  tex: {
+    inlineMath: [['$','$'], ['\\(','\\)']],
+    displayMath: [['$$','$$'], ['\\[','\\]']],
+    processEscapes: true
+  },
+  options: { ignoreHtmlClass: 'no-mathjax' }
+};
+</script>
+<script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+<div class="nav"><a href="01_empty_set.html">开始阅读 →</a></div><div class="toc"><h3>📖 章节目录</h3><ul><li><a href="01_empty_set.html">第一章：空集的自指涉</a></li><li><a href="02_signature_network.html">第二章：签名网络与临界态</a></li><li><a href="03_sigma4_kc34.html">第三章：σ=4 和 k_c=3/4</a></li><li><a href="04_effective_depth.html">第四章：深度空间与有效深度</a></li><li><a href="05_slater_derivation.html">第五章：斯莱特规则推导</a></li><li><a href="06_electronegativity.html">第六章：电负性的深度空间起源</a></li><li><a href="07_bond_tunneling.html">第七章：化学键的隧穿机制</a></li><li><a href="08_ionicity.html">第八章：离子性标度</a></li><li><a href="09_multiple_bonds.html">第九章：多重键与σ/π通道</a></li><li><a href="10_vsepr.html">第十章：VSEPR分子几何</a></li><li><a href="11_physics_constants.html">第十一章：物理常数的推导</a></li><li><a href="12_predictions.html">第十二章：排他性预言</a></li><li><a href="13_boundaries.html">第十三章：理论边界与开放问题</a></li><li><a href="appendix.html">附录：Python 代码库与复现指南</a></li></ul></div><blockquote>
+<p><strong>从"无"中推导出物理常数和化学键——一个零自由参数的涌现理论。</strong></p>
+</blockquote>
+<hr />
+<h2>🔥 核心成就</h2>
+<h3>首次为斯莱特规则（1930）提供第一原理推导</h3>
+<p>九十年来，量子化学教科书中三个经验屏蔽常数（0.35, 0.85, 1.00）首次被统一为解析公式：
+<strong>σ(Δn) = 1 − e^{−2k_c(Δn+δ)}</strong>，其中 k_c=3/4, δ=2/7 完全从空集自指涉导出。</p>
+<h3>仅用三个纯理论数字，统一解释化学核心经验规律</h3>
+<table>
+<thead>
+<tr>
+<th>验证项</th>
+<th>数据量</th>
+<th>核心指标</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>电负性</td>
+<td>37个主族元素</td>
+<td>R² = 0.9091</td>
+</tr>
+<tr>
+<td>同核键能</td>
+<td>33个主族元素</td>
+<td>R² = 0.8452</td>
+</tr>
+<tr>
+<td>离子性标度</td>
+<td>62个异核键</td>
+<td>r = 0.9210</td>
+</tr>
+<tr>
+<td>泡林键能公式</td>
+<td>15个异核键</td>
+<td>R² = 0.8686</td>
+</tr>
+<tr>
+<td>碳的多重键比值</td>
+<td>1个元素</td>
+<td>偏差 0.0%</td>
+</tr>
+</tbody>
+</table>
+<h3>十个标准模型常数零参数预言（最大偏差4.9%）</h3>
+<p>精细结构常数、三代轻子质量比、希格斯质量……全部由 σ=4 和 k_c=3/4 导出。</p>
+<hr />
+<h2>🆚 与已有理论的对比</h2>
+<table>
+<thead>
+<tr>
+<th>理论</th>
+<th>出发点</th>
+<th>自由参数</th>
+<th>可推导的化学规律</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>标准模型</td>
+<td>规范对称性+实验</td>
+<td>~19个</td>
+<td>—</td>
+</tr>
+<tr>
+<td>DFT/量子化学</td>
+<td>薛定谔方程+泛函</td>
+<td>泛函形式+基组</td>
+<td>数值计算，不解析推导经验规则</td>
+</tr>
+<tr>
+<td>鲍林规则</td>
+<td>实验数据拟合</td>
+<td>多个</td>
+<td>电负性、键能（经验）</td>
+</tr>
+<tr>
+<td><strong>深度空间</strong></td>
+<td><strong>空集自指涉</strong></td>
+<td><strong>0</strong></td>
+<td><strong>斯莱特规则、电负性、键能、离子性、泡林公式、VSEPR（解析推导）</strong></td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>🎯 理论特色</h2>
+<ul>
+<li><strong>零自由参数</strong>：核心数字全部从本体论导出，无需实验拟合</li>
+<li><strong>跨领域统一</strong>：同一套参数横跨粒子物理和化学</li>
+<li><strong>诚实标注边界</strong>：明确列出过渡金属、溶液化学等当前不能覆盖的领域</li>
+<li><strong>可证伪</strong>：给出排他性预言，等待实验检验</li>
+</ul>
+<hr />
+<h2>📖 快速导航</h2>
+<h3>第一部分：本体论基础</h3>
+<ul>
+<li><a href="chapters/01_empty_set.md">第一章：空集的自指涉——理论的起点</a></li>
+<li><a href="chapters/02_signature_network.md">第二章：签名网络与临界态</a></li>
+<li><a href="chapters/03_sigma4_kc34.md">第三章：σ=4 和 k_c=3/4 的严格推导</a></li>
+</ul>
+<h3>第二部分：化学地基</h3>
+<ul>
+<li><a href="chapters/04_effective_depth.md">第四章：深度空间与元素的有效深度</a></li>
+<li><a href="chapters/05_slater_derivation.md">第五章：斯莱特规则的第一原理推导</a></li>
+</ul>
+<h3>第三部分：化学验证</h3>
+<ul>
+<li><a href="chapters/06_electronegativity.md">第六章：电负性的深度空间起源</a></li>
+<li><a href="chapters/07_bond_tunneling.md">第七章：化学键的隧穿机制</a></li>
+<li><a href="chapters/08_ionicity.md">第八章：离子性标度</a></li>
+<li><a href="chapters/09_multiple_bonds.md">第九章：多重键与σ/π通道</a></li>
+<li><a href="chapters/10_vsepr.md">第十章：VSEPR分子几何</a></li>
+</ul>
+<h3>第四部分：物理应用</h3>
+<ul>
+<li><a href="chapters/11_physics_constants.md">第十一章：物理常数的推导</a></li>
+</ul>
+<h3>第五部分：前瞻与边界</h3>
+<ul>
+<li><a href="chapters/12_predictions.md">第十二章：排他性预言与实验检验</a></li>
+<li><a href="chapters/13_boundaries.md">第十三章：理论边界与开放问题</a></li>
+</ul>
+<h3>附录</h3>
+<ul>
+<li><a href="appendix/code_reproduction.md">附录：Python代码库与复现指南</a></li>
+</ul>
+<hr />
+<h2>🚀 快速复现</h2>
+<pre class="codehilite"><code class="language-bash">git clone https://gitee.com/languangheng/XX.git
+cd XX
+pip install -r requirements.txt
+python code/run_all_tests.py
+</code></pre>
+
+<p>运行后将输出论文1-3的全部验证数据，并与正文完全一致。</p>
+<hr />
+<h2>📄 引用</h2>
+<p>蓝光恒, 深度空间理论：从空集自指涉到标准模型与化学键的统一框架, Zenodo (2026).
+DOI: 10.5281/zenodo.21195359</p>
+<blockquote>
+<p><strong>版权声明</strong>：本理论及所有衍生内容已通过 <a href="https://ipr.tsa.cn/">IPR.TSA.CN</a> 进行可信时间戳版权保护。</p>
+</blockquote>
+<div class="footer">
+  <p>深度空间理论（ESE Theory）&copy; 蓝光恒 &mdash; DOI: 10.5281/zenodo.21195359</p>
+  <p>版权保护：<a href="https://ipr.tsa.cn/">IPR.TSA.CN</a></p>
+</div>
+</body>
+</html>
