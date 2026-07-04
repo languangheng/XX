@@ -1,0 +1,6 @@
+__pycache__/
+*.pyc
+*.bat
+figures/
+figures_paper1/
+figures_paper3/
