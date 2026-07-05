@@ -25,13 +25,13 @@ $$
 这个图像直接暗示电负性与有效深度成反比：
 
 $$
-\chi \propto \frac{1}{d_{\text{eff}}} \tag{6.1}
+\chi \propto \frac{1}{d_{\text{eff}}} \qquad (6.1)
 $$
 
 引入比例常数 A：
 
 $$
-\boxed{\chi = \frac{A}{d_{\text{eff}}}} \tag{6.2}
+\boxed{\chi = \frac{A}{d_{\text{eff}}}} \qquad (6.2)
 $$
 
 常数 A 是将深度单位映射为电负性单位的转换因子。它的数值需要从实验数据确定——这是当前理论中仍然依赖经验校准的少数参数之一。

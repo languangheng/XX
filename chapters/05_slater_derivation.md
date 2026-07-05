@@ -25,13 +25,13 @@
 在量子力学的语言中，穿透概率正比于波函数的模方。在深度空间中，两个深度之间的隧穿振幅正比于 e^{-k_c·Δd}，其中 Δd 是深度差。由于核引力信号是双向传播的（从核到屏蔽层，再从屏蔽层到价层），穿透概率正比于隧穿振幅的平方：
 
 $$
-P_{\text{穿透}} \propto e^{-2k_c(d_{\text{valence}} - d_{\text{shield}})} \tag{5.1}
+P_{\text{穿透}} \propto e^{-2k_c(d_{\text{valence}} - d_{\text{shield}})} \qquad (5.1)
 $$
 
 屏蔽常数 S 就是信号**被遮挡**的比例——即 1 减去穿透率：
 
 $$
-S = 1 - e^{-2k_c(d_{\text{valence}} - d_{\text{shield}})} \tag{5.2}
+S = 1 - e^{-2k_c(d_{\text{valence}} - d_{\text{shield}})} \qquad (5.2)
 $$
 
 这个公式极其简洁。它将屏蔽常数与两个深度之间的隧穿概率直接关联。k_c=3/4 是我们在第三章中从手征破缺导出的核心参数——它出现在这里，没有任何额外的拟合。
@@ -41,7 +41,7 @@ $$
 将深度差表示为**层数差 Δn** 加上同层电子的**本征深度展宽 δ**：
 
 $$
-d_{\text{valence}} - d_{\text{shield}} = \Delta n + \delta \tag{5.3}
+d_{\text{valence}} - d_{\text{shield}} = \Delta n + \delta \qquad (5.3)
 $$
 
 这里 Δn = n_valence − n_shielding。对于同层电子，Δn=0；对于 (n−1) 层电子，Δn=1；对于更内层电子，Δn ≥ 2。
@@ -51,7 +51,7 @@ $$
 将式（5.3）代入式（5.2），得到屏蔽常数的统一公式：
 
 $$
-\boxed{\sigma(\Delta n) = 1 - e^{-2k_c(\Delta n + \delta)}} \tag{5.4}
+\boxed{\sigma(\Delta n) = 1 - e^{-2k_c(\Delta n + \delta)}} \qquad (5.4)
 $$
 
 这是本章的核心公式。它只用两个参数——k_c 和 δ——就能统一表达斯莱特规则中的三个屏蔽常数。k_c=3/4 是已知的，δ 的值需要确定。
@@ -78,7 +78,7 @@ $$
 在临界系统的标度理论中，涨落的特征幅度 δ（关联长度）与约束强度成反比：δ ∝ 1/(约束强度)。结合源项数量，得到：
 
 $$
-\delta = \frac{\text{源项}}{\text{总约束强度}} = \frac{2}{7} \approx 0.2857 \tag{5.5}
+\delta = \frac{\text{源项}}{\text{总约束强度}} = \frac{2}{7} \approx 0.2857 \qquad (5.5)
 $$
 
 将 δ = 2/7 代入式（5.4），我们可以精确复现斯莱特的三个常数。
@@ -124,7 +124,7 @@ $$
 我们可以用镜像法来分析这个效应。在反射壁条件下，涨落的有效方差被压缩为无边界时的 1/2，对应的有效约束增强因子为 √2。因此，n=1 层的有效约束从 7 增强为 7+√2：
 
 $$
-\delta_{n=1} = \frac{2}{7 + \sqrt{2}} \approx \frac{2}{8.4142} \approx 0.2377 \tag{5.6}
+\delta_{n=1} = \frac{2}{7 + \sqrt{2}} \approx \frac{2}{8.4142} \approx 0.2377 \qquad (5.6)
 $$
 
 代入式（5.4）：
@@ -146,7 +146,7 @@ $$
 一阶近似下，有效层间距的压缩量 ε 为：
 
 $$
-\varepsilon = -2k_c\delta^2 = -2 \times \frac{3}{4} \times \left(\frac{2}{7}\right)^2 = -\frac{6}{49} \approx -0.1224 \tag{5.7}
+\varepsilon = -2k_c\delta^2 = -2 \times \frac{3}{4} \times \left(\frac{2}{7}\right)^2 = -\frac{6}{49} \approx -0.1224 \qquad (5.7)
 $$
 
 这个值（−0.1224）大于实际观测的有效压缩（−0.0225），说明还有其他次级补偿效应——如更内层屏蔽的非完美性、反射壁对 n−1 层的残余影响等。但公式（5.7）给出了压缩效应的物理机制和数量级。
